@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Expense Dashboard</title>
+<style>
+body{font-family:Arial;background:#fefce8;padding:25px}
+main{max-width:600px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#a16207;color:white;border:0;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stats div{background:#fef9c3;padding:15px;border-radius:8px}
+li{padding:12px;background:#fef9c3;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Daily Expense Dashboard</h1>
+<input id="description" placeholder="Expense description">
+<input id="amount" type="number" min="0" step="any" placeholder="Amount">
+<select id="category">
+<option>Food</option>
+<option>Transport</option>
+<option>Shopping</option>
+<option>Bills</option>
+<option>Education</option>
+<option>Other</option>
+</select>
+<button id="add">Add Expense</button>
+<div class="stats">
+<div>Total Expenses<h2 id="total">0.00</h2></div>
+<div>Transactions<h2 id="count">0</h2></div>
+</div>
+<h3>Category Summary</h3>
+<div id="summary"></div>
+<h3>Recent Expenses</h3>
+<ul id="list"></ul>
+</main>
+<script>
+const description=document.getElementById("description");
+const amount=document.getElementById("amount");
+const category=document.getElementById("category");
+const total=document.getElementById("total");
+const count=document.getElementById("count");
+const summary=document.getElementById("summary");
+const list=document.getElementById("list");
+
+let expenses=JSON.parse(localStorage.getItem("dailyExpenses")||"[]");
+
+function save(){
+localStorage.setItem("dailyExpenses",JSON.stringify(expenses));
+render();
+}
+function render(){
+list.innerHTML="";
+summary.innerHTML="";
+const groups={};
+let sum=0;
+
+expenses.forEach((item,index)=>{
+sum+=item.amount;
+groups[item.category]=(groups[item.category]||0)+item.amount;
+
+const li=document.createElement("li");
+li.textContent=item.description+" — "+item.category+
+" — "+item.amount.toFixed(2)+" ";
+
+const del=document.createElement("button");
+del.textContent="Delete";
+del.onclick=()=>{
+expenses.splice(index,1);
+save();
+};
+li.append(del);
+list.append(li);
+});
+
+total.textContent=sum.toFixed(2);
+count.textContent=expenses.length;
+
+Object.entries(groups).forEach(([name,value])=>{
+const p=document.createElement("p");
+p.textContent=name+": "+value.toFixed(2);
+summary.append(p);
+});
+}
+document.getElementById("add").onclick=()=>{
+const name=description.value.trim();
+const value=Number(amount.value);
+
+if(!name||amount.value===""||!Number.isFinite(value)||value<=0){
+alert("Enter a valid description and amount.");
+return;
+}
+expenses.push({
+description:name,
+amount:value,
+category:category.value
+});
+description.value="";
+amount.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
