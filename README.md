@@ -12,3 +12,5 @@ A simple dashboard for monitoring daily expenses.
 To help users monitor daily spending.
 ## Usage
 Add daily spending records and review your overall expense summary.
+## Project Goals
+Provide a clear overview of daily spending.
