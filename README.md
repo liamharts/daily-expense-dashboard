@@ -14,3 +14,6 @@ To help users monitor daily spending.
 Add daily spending records and review your overall expense summary.
 ## Project Goals
 Provide a clear overview of daily spending.
+## Key Benefits
+- Clear spending summaries
+- Better daily expense awareness
