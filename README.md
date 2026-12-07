@@ -17,3 +17,5 @@ Provide a clear overview of daily spending.
 ## Key Benefits
 - Clear spending summaries
 - Better daily expense awareness
+## Future Improvements
+- Add weekly spending comparisons.
