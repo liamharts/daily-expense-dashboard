@@ -19,3 +19,5 @@ Provide a clear overview of daily spending.
 - Better daily expense awareness
 ## Future Improvements
 - Add weekly spending comparisons.
+## Usage Tips
+Review daily spending records for missing entries.
