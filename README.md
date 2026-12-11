@@ -21,3 +21,5 @@ Provide a clear overview of daily spending.
 - Add weekly spending comparisons.
 ## Usage Tips
 Review daily spending records for missing entries.
+## Maintenance Notes
+Review daily expense summary accuracy.
